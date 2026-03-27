@@ -1,14 +1,16 @@
 
 const router = require("express").Router();
-const { getTodos , addTodo} = require("../controllers/todo.controller");
+const { getTodos , getTodoById,addTodo, editTodo} = require("../controllers/todo.controller");
 
 
 
-// router.get("/", getTodos);
-// router.post("/", addTodo);
+router.get("/", getTodos);
+router.get("/:id", getTodoById);
 
+router.post("/", addTodo);
+router.patch("/:id", editTodo);
 
-router.route("/").get(getTodos).post(addTodo);
+// router.route("/").get(getTodos).post(addTodo);
 
 
 

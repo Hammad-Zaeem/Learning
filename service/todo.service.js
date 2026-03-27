@@ -1,42 +1,53 @@
 
-
+const TodoModel = require("../models/todo.model");
 
 exports.getTodosService = async () => {
-    console.log("Inside getTodosService");
-    
-    
-    const dummyTodos = await fetch("https://jsonplaceholder.typicode.com/todos");
-    const data = await dummyTodos.json();
+    const todos = await TodoModel.find();
     console.log("Data from API: ", data);
 
 
 
-    return data;
+    return todos;
+}
+
+
+exports.getTodoById = async(id) => {
+    const todo = await TodoModel.findById(id);
+
+    return todo;
 }
 
 
 
-
-exports.addTodoService = async (data) => {
+exports.addTodoService = async ({title, description}) => {
     
-    console.log("Inside addTodoService with data: ", data);
+    console.log("Inside addTodoService with data: ", title, description);
+
+    const newTodo = await TodoModel.create({
+        title : title,
+        description,
+    })
 
 
-    const newTodoResponse = await fetch("https://jsonplaceholder.typicode.com/todos", {
-        method : "POST",
-        headers : {
-            'Content-Type' : 'application/json'
-        },
-        body : JSON.stringify(data)
-    });
-
-    const newTodo = await newTodoResponse.json();
     console.log("New Todo from API: ", newTodo);
 
     return newTodo;
 }
 
 
+exports.editTodoService = async (id, newBody) => {
+    const updatedTodo = await TodoModel.findByIdAndUpdate(id, newBody, {
+        new : true
+    });
+
+    return updatedTodo;
+}
+
+
+
+
+
+//Find, delete, findByIdAndUpdate, update, updateMany, findOnem findByIdm 
 
 
 // export const getUserById = (id) => {

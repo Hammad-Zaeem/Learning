@@ -2,6 +2,9 @@ const express = require('express');
 const app = express();
 const dotenv = require('dotenv');
 dotenv.config();
+const {connectDB} = require("./config/db");
+
+
 
 
 const todoRouter = require("./routes/todo.router");
@@ -44,9 +47,33 @@ app.get('/', async (req, res) => {
 app.use("/api/v1/todos", todoRouter);
 
 
-
+connectDB();
 const PORT = process.env.PORT || 5002;
 
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 })
+
+
+
+
+/* 
+
+users : {
+    name : STRING,
+    password : STRING,
+    email : STRING,
+    age : NUMBER
+
+}
+
+//Resouce Name will be used in api endpoint (not action name)
+
+/api/v1/users -> GET -> get all users
+/api/v1/users -> POST -> create a new user
+/api/v1/users/:id -> GET -> get a single user by id
+
+*/
+
+
+
